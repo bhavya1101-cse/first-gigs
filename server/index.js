@@ -16,8 +16,18 @@ dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 const app = express();
 
-const allowed = (process.env.CLIENT_URL || "http://localhost:5173").split(",").map((s) => s.trim());
-app.use(cors({ origin: allowed }));
+const allowed = (process.env.CLIENT_URL || "http://localhost:5173").split(",").map((s) => s.trim().replace(/\/+$/, "")).filter(Boolean);
+app.use(
+  cors({
+    // Allow configured URLs, plus localhost and this project's Vercel preview URLs
+    origin: (origin, cb) => {
+      if (!origin || allowed.includes(origin) || /^http:\/\/localhost:\d+$/.test(origin) || /^https:\/\/hackathon-starter[\w-]*\.vercel\.app$/.test(origin))
+        return cb(null, true);
+      console.warn("CORS blocked:", origin, "allowed:", allowed);
+      cb(null, false);
+    },
+  })
+);
 app.use(express.json({ limit: "2mb" }));
 
 // Health check — open this before the demo to wake Render up
