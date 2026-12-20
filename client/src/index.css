@@ -1,6 +1,36 @@
 @import "tailwindcss";
 
-body {
-  @apply bg-slate-50 text-slate-800;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-ink: #111827;
+  --color-mint: #10b981;
+  --color-mint-dark: #059669;
+  --color-mint-soft: #ecfdf5;
+  --color-paper: #fafaf9;
 }
+
+html { scroll-behavior: smooth; }
+body {
+  @apply bg-paper text-ink antialiased;
+}
+
+/* Shared building blocks */
+@utility card { @apply rounded-2xl border border-stone-200/80 bg-white; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50; }
+@utility btn-primary { @apply btn bg-ink text-white hover:bg-black; }
+@utility btn-mint { @apply btn bg-mint text-white hover:bg-mint-dark; }
+@utility btn-ghost { @apply btn border border-stone-200 bg-white text-ink hover:bg-stone-50; }
+@utility input { @apply w-full rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-sm outline-none transition placeholder:text-stone-400 focus:border-ink; }
+@utility label { @apply mb-1.5 block text-sm font-medium text-stone-700; }
+@utility container-page { @apply mx-auto w-full max-w-5xl px-5; }
+
+@keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+.skeleton {
+  background: linear-gradient(90deg, #f1f1ef 25%, #e7e7e4 37%, #f1f1ef 63%);
+  background-size: 800px 100%;
+  animation: shimmer 1.3s infinite linear;
+  @apply rounded-lg;
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 0.35s ease-out both; }
