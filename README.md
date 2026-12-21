@@ -139,15 +139,6 @@ Reset demo data at any time with `npm run seed` (in `server/`).
 
 You can also use the **"Try as a student" / "Try as a brand"** buttons on the home page.
 
-## 🎬 Suggested demo flow (about 3 minutes)
-1. **Home** → "Try as a student" → the feed shows gigs ranked by match.
-2. Open **"Write 10 Instagram captions"** (99% match) → answer the proof task → **Polish with AI** → **Apply** (+20 XP).
-3. Log out → "Try as a brand" → open the captions gig → Priya is in the ranked list → **Shortlist → Select**.
-4. Back as the student → **My applications** → "₹500 secured" → submit a work link.
-5. As the brand → **Approve → Release ₹500**.
-6. As the student → **Progress** → **First ₹500 unlocked** 🎉
-7. Bonus: as the brand → **Post a gig** → "Fill a scam example" → **blocked**.
-
 ## 🔮 What we'd build next
 - **Team gigs**, where 2–3 students split a bigger project
 - **UPI payouts** with real escrow through a payment partner
